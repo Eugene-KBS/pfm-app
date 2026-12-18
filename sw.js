@@ -1,7 +1,7 @@
 /* 收支帳 v2.1 service worker: caches the app shell only (never the encrypted data or API calls), shows push
    notifications, opens the right screen when one is tapped, and sets the app badge. */
-const CACHE = 'pfm-app-2.1.0-1';
-const ASSETS = ['./', 'index.html', 'css/app.css', 'js/main.js', 'js/util.js', 'js/crypto.js', 'js/data.js', 'js/charts.js', 'js/sheet.js',
+const CACHE = 'pfm-app-2.2.0-1';
+const ASSETS = ['./', 'index.html', 'css/app.css', 'js/main.js', 'js/util.js', 'js/crypto.js', 'js/data.js', 'js/balance.js', 'js/charts.js', 'js/sheet.js',
   'js/actions.js', 'js/overview.js', 'js/tx.js', 'js/stocks.js', 'js/plan.js', 'js/settings.js',
   'js/advisor.js', 'js/advisor_calc.js', 'js/advisor_settings.js', 'data/benchmarks.json', 'data/cma.json', 'data/whitelist.json',
   'manifest.webmanifest',

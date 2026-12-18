@@ -515,3 +515,6 @@ export function openAdvisorSettings(section) {
 /* the panel follows the queue (a send, or the batch being delivered) and fresh data */
 onChange((what) => { if ((what === 'queue' || what === 'data') && PANEL && sig() !== PANEL.sig) redraw(); });
 setAdvisorHooks({ openHouse: (k) => openHouseSheet(k), openSettings: (section) => openAdvisorSettings(section) });
+
+/* The small form parts are shared with balance.js (手動餘額, 2026-12-18); same checks, same look. */
+export { bad, parseInt0, checkDay, textInput, dateInput, fieldOf, errBox, showError, clearError, keyboardAssist, blurActive };
