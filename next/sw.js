@@ -1,7 +1,7 @@
-/* 收支帳 v2.1.1 preview service worker (lives at /next/, same origin as the root app): caches the app shell only (never the encrypted
+/* 收支帳 v2.2.0 preview service worker (lives at /next/, same origin as the root app): caches the app shell only (never the encrypted
    data or API calls). Its cache names are pfm-next-*; it only ever deletes pfm-next-* (the root worker owns pfm-app-* and pfm-shell-*). */
-const CACHE = 'pfm-next-2.1.1-1';
-const ASSETS = ['./', 'index.html', 'css/app.css', 'js/main.js', 'js/util.js', 'js/crypto.js', 'js/data.js', 'js/charts.js', 'js/sheet.js',
+const CACHE = 'pfm-next-2.2.0-1';
+const ASSETS = ['./', 'index.html', 'css/app.css', 'js/main.js', 'js/util.js', 'js/crypto.js', 'js/data.js', 'js/balance.js', 'js/charts.js', 'js/sheet.js',
   'js/actions.js', 'js/overview.js', 'js/tx.js', 'js/stocks.js', 'js/plan.js', 'js/settings.js',
   'js/advisor.js', 'js/advisor_calc.js', 'js/advisor_settings.js', 'data/benchmarks.json', 'data/cma.json', 'data/whitelist.json',
   'manifest.webmanifest',

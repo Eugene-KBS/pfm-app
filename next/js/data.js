@@ -2,7 +2,7 @@
 import { store, toast } from './util.js';
 import { parseSetup, decryptEnvelope, sealCommands, b64u, b64uEnc } from './crypto.js';
 
-export const VERSION = '2.1.1';
+export const VERSION = '2.2.0';
 export const LS = {
   token: 'pfm.token', setup: 'pfm.setup',                     // shared with v1: no new setup after the switch
   env: 'pfm2.env', fetched: 'pfm2.fetched', penv: 'pfm2.penv', prefs: 'pfm2.ui', queue: 'pfm2.queue', dev: 'pfm2.dev',
@@ -167,7 +167,8 @@ export function reconcileQueue() {
 export function pendingView() {
   // 顧問 (2.1.0): nw = house / First Bank values {h1,h2,fcb} (the later command wins, as in the pipeline), wl = ticked whitelist ids or null,
   // adv = pending advisor settings {fcb_on, ai_on, reserve_months, cuts} (the same values are also in .set under their adv_* keys)
-  const v = { todo: new Set(), cls: {}, flag: {}, answered: new Set(), set: {}, nw: {}, wl: null, adv: {} };
+  // bal (2.2.0) = hand-entered current balances {account: {account, value, as_of}} (the later command wins)
+  const v = { todo: new Set(), cls: {}, flag: {}, answered: new Set(), set: {}, nw: {}, wl: null, adv: {}, bal: {} };
   for (const b of S.queue) {
     for (const c of b.cmds) {
       const [op, a] = Object.entries(c)[0];
@@ -178,6 +179,7 @@ export function pendingView() {
       else if (op === 'set') { v.set[a.k] = a.v; if (/^adv_/.test(a.k)) v.adv[a.k.slice(4)] = a.v; }
       else if (op === 'nw_set' && a && (a.k === 'h1' || a.k === 'h2' || a.k === 'fcb')) v.nw[a.k] = a;
       else if (op === 'wl_set' && a && Array.isArray(a.ids)) v.wl = a.ids.slice();
+      else if (op === 'bal_set' && a && a.account) v.bal[a.account] = a;
     }
   }
   return v;

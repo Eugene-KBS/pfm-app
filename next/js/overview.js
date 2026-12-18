@@ -1,9 +1,10 @@
 /* 總覽: to-dos, this month's balance, everyday spending against the cap, 12 months, cash, weekly summary. */
-import { el, group, row, amt, samt, fmt, ymShort, ymLong, md, short } from './util.js';
+import { el, group, row, amt, samt, fmt, ymShort, ymLong, md, short, clockMark } from './util.js';
 import { openSheet } from './sheet.js';
 import { S, pendingView } from './data.js';
 import { visibleTodos, todoRow, openTodoList, openTx, txById } from './actions.js';
 import { monthBars } from './charts.js';
+import { editable, pendingBal, openBalanceSheet, openBalancePicker } from './balance.js';
 
 export const CARD_NAMES = { todo: '待處理', balance: '本月結餘', daily: '日常支出進度', months: '12 個月收支', cash: '現金與淨資產', weekly: '每週摘要', sources: '各來源最後入帳' };
 
@@ -119,11 +120,19 @@ function monthsCard(d, sel, app) {
 function cashCard(d) {
   const c = d.cash;
   if (!c) return null;
+  const canEdit = (k) => editable().some((e) => e.k === k);
+  const cashRow = (x) => {
+    const p = x.k ? pendingBal(x.k) : null;
+    const sub = p ? `待生效：${md(p.as_of)} 手動` : x.as_of ? (x.manual ? `${md(x.as_of)} 手動填寫` : `${md(x.as_of)} 的餘額`) : null;
+    const value = p ? [amt(p.value), clockMark()] : x.amount < 0 ? samt(x.amount) : amt(x.amount);
+    return row({ title: x.name, sub, value, onClick: x.k && canEdit(x.k) ? () => openBalanceSheet(x.k) : null });
+  };
   return group('現金與淨資產', [el('ul', { class: 'list' },
-    c.items.map((x) => row({ title: x.name, sub: x.as_of ? `${md(x.as_of)} 的餘額` : null, value: x.amount < 0 ? samt(x.amount) : amt(x.amount) })),
+    c.items.map(cashRow),
     c.stocks != null ? row({ title: '股票（收盤價估）', sub: c.stocks_date ? `${md(c.stocks_date)} 收盤` : null, value: amt(c.stocks) }) : null,
     row({ title: el('b', {}, '已知資產減負債'), sub: '不含房產與還沒接上的帳戶', value: el('b', {}, samt(c.net)) }))],
-  { foot: '餘額是最後一次看到的數字（對帳單、匯出檔或截圖），不是即時餘額；房屋本身的價值沒有算進來。' });
+  { foot: '餘額是最後一次看到的數字（對帳單、匯出檔，或你在這裡手動填的），以日期較新的為準；點帳戶或「更新」可以填目前餘額。房屋本身的價值沒有算進來。',
+    action: editable().length ? ['更新', openBalancePicker] : null });
 }
 
 function weeklyCard(d) {
